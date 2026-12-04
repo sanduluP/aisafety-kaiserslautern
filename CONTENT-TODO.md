@@ -4,12 +4,10 @@ Search the repo for `TODO(` to find each item in place.
 
 ## Blocking — the site should not be publicly announced until these are done
 
-- [ ] **Written consent for the c/o address** — `impressum.html`, `privacy.html`
-      The imprint gives Priyabanta Sandulu c/o AI Safety Aachen e. V.,
-      Hünefeldstraße 35, 52068 Aachen — the same arrangement AI Safety Nuremberg
-      and Safe AI Germany use. A c/o only counts as a *ladungsfähige Anschrift*
-      if post actually reaches the named person there, so this needs Aachen e. V.
-      to agree in writing to receive and forward our mail. Keep the confirmation.
+- [ ] **Confirm the c/o address with WE AID** — `impressum.html`, `privacy.html`
+      The imprint now gives Priyabanta Sandulu c/o WE AID gGmbH, Berlin (fiscal
+      sponsor, imprint updated 4 Dec 2026). Ask WE AID to confirm in writing that
+      they receive and forward post for the group. Keep the confirmation.
 
 - [ ] **Second contact channel** — `impressum.html`, marked `TODO(imprint-phone)`
       § 5 DDG wants a means of rapid, direct contact beyond the email address.
