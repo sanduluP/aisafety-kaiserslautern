@@ -195,6 +195,54 @@
     Array.prototype.forEach.call(counters, function (el) { seen.observe(el); });
   }
 
+  /* ---- Gallery slider: buttons, dots, arrow keys ----
+     Without JS the track still scrolls sideways with snap points. */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-slider]'), function (slider) {
+    var track = slider.querySelector('.slider-track');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var prev = slider.querySelector('.slider-prev');
+    var next = slider.querySelector('.slider-next');
+    var dotsBox = slider.querySelector('.slider-dots');
+    if (slides.length < 2) return;
+
+    function current() {
+      return Math.round(track.scrollLeft / Math.max(1, slides[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0)));
+    }
+    function go(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft });
+    }
+
+    var dots = slides.map(function (s, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show photos ' + (i + 1) + ' of ' + slides.length);
+      b.addEventListener('click', function () { go(i); });
+      dotsBox.appendChild(b);
+      return b;
+    });
+
+    function update() {
+      var i = current();
+      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+
+    prev.addEventListener('click', function () { go(current() - 1); });
+    next.addEventListener('click', function () { go(current() + 1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+    });
+    var t;
+    track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener('resize', function () { go(current()); });
+
+    prev.hidden = next.hidden = dotsBox.hidden = false;
+    update();
+  });
+
   /* ---- Footer year ---- */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
