@@ -1251,7 +1251,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 2rem 1.5rem;
-  max-width: 860px;
+  max-width: 920px;
 }
 .team-card { text-align: center; }
 .team-photo {
